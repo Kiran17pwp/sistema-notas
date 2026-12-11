@@ -82,7 +82,3 @@ sistema-notas/
 - Unificar frontend y backend para una ejecución más simple.
 - Mejorar validaciones y manejo de errores.
 - Agregar exportación de datos.
-
-## Objetivo
-
-Proyecto personal de práctica y portafolio, orientado a resolver una necesidad real: llevar el control de clases y notas de forma local y sencilla.
