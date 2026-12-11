@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FACTORY // Libro de Clases</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&family=Geist:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <!-- Barra Lateral Izquierda -->
+    <sidebar>
+      <div class="sidebar-logo">
+        <div class="status-dot"></div>
+        FACTORY
+      </div>
+      <ul class="nav-links">
+        <li><a href="clases.html" class="nav-item">📖 Libro de Clases</a></li>
+        <li><a href="notas.html" class="nav-item">📊 Libro de Notas</a></li>
+        <li>
+          <a href="horarios.html" class="nav-item"
+            >📅 Horarios / Evaluaciones</a
+          >
+        </li>
+        <li><a href="#" class="nav-item">⚙ Configuración</a></li>
+      </ul>
+    </sidebar>
+
+    <!-- Contenido Principal -->
+    <div class="main-content">
+      <h1 class="system-title">Libro de Clases.</h1>
+      <p class="system-subtitle">
+        Registro oficial de alumnos y control de datos locales (SQLite).
+      </p>
+
+      <!-- Tarjeta Clara: Nuevo Registro -->
+      <div class="bone-card">
+        <h2>// AGREGAR NUEVO ALUMNO AL LIBRO</h2>
+        <form id="studentForm" class="form-group">
+          <input
+            type="text"
+            id="codigo_rut"
+            placeholder="RUT / Código (ej. 12.345.678-9)"
+            required
+          />
+          <input
+            type="text"
+            id="nombre"
+            placeholder="Nombre completo del estudiante"
+            required
+          />
+          <button type="submit">Matricular</button>
+        </form>
+      </div>
+
+      <!-- Panel Oscuro: Nómina de Estudiantes -->
+      <div class="dark-panel">
+        <h2>// NÓMINA GENERAL DE ESTUDIANTES</h2>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 10%">ID</th>
+              <th style="width: 35%">RUT / CÓDIGO</th>
+              <th style="width: 55%">NOMBRE COMPLETO</th>
+            </tr>
+          </thead>
+          <tbody id="studentTableBody">
+            <tr>
+              <td colspan="3" class="empty-state">
+                Cargando libro de clases...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <script>
+      const API_URL = "http://localhost:4000/api/estudiantes";
+
+      async function cargarEstudiantes() {
+        try {
+          const response = await fetch(API_URL);
+          const estudiantes = await response.json();
+
+          const tbody = document.getElementById("studentTableBody");
+          tbody.innerHTML = "";
+
+          if (estudiantes.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="3" class="empty-state">El libro de clases no registra alumnos todavía.</td></tr>`;
+            return;
+          }
+
+          estudiantes.forEach((est) => {
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+                        <td style="font-family: var(--font-geist-mono); color: var(--color-warm-granite);">#${est.id}</td>
+                        <td style="font-family: var(--font-geist-mono);">${est.codigo_rut}</td>
+                        <td>${est.nombre}</td>
+                    `;
+            tbody.appendChild(tr);
+          });
+        } catch (error) {
+          console.error("Error al conectar con el backend:", error);
+          document.getElementById("studentTableBody").innerHTML =
+            `<tr><td colspan="3" class="empty-state" style="color: var(--color-signal-orange);">Error: No se pudo conectar al servidor local en puerto 4000.</td></tr>`;
+        }
+      }
+
+      document
+        .getElementById("studentForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          const codigo_rut = document.getElementById("codigo_rut").value;
+          const nombre = document.getElementById("nombre").value;
+
+          try {
+            const response = await fetch(API_URL, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ codigo_rut, nombre }),
+            });
+
+            if (response.ok) {
+              document.getElementById("studentForm").reset();
+              cargarEstudiantes();
+            } else {
+              alert(
+                "Error al matricular. Es posible que el RUT ya se encuentre registrado.",
+              );
+            }
+          } catch (error) {
+            console.error("Error de red:", error);
+          }
+        });
+
+      cargarEstudiantes();
+    </script>
+  </body>
+</html>
