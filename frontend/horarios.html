@@ -1,16 +1,10 @@
 <!DOCTYPE html>
-<html lang="es">
-<head>
+<html lang="es"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FACTORY // Calendario de Evaluaciones</title>
-    <!-- Importar Geist y Geist Mono desde Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&family=Geist:wght@400;500&display=swap" rel="stylesheet">
-    
-    <!-- Enlace a los estilos organizados en la carpeta css -->
     <link rel="stylesheet" href="css/styles.css">
+    <script src="js/theme.js"></script>
 </head>
 <body>
 
@@ -24,7 +18,7 @@
             <li><a href="clases.html" class="nav-item">📖 Libro de Clases</a></li>
             <li><a href="notas.html" class="nav-item">📊 Libro de Notas</a></li>
             <li><a href="horarios.html" class="nav-item active">📅 Horarios / Evaluaciones</a></li>
-            <li><a href="#" class="nav-item">⚙ Configuración</a></li>
+            <li><a href="configuracion.html" class="nav-item">⚙ Configuración</a></li>
         </ul>
     </sidebar>
 
@@ -51,20 +45,20 @@
                     <tr>
                         <th style="width: 25%;">FECHA</th>
                         <th style="width: 55%;">EVALUACIÓN / HITO</th>
-                        <th style="width: 20%;" style="text-align: center;">ESTADO</th>
+                        <th style="width: 20%; text-align: center;">ESTADO</th>
                     </tr>
                 </thead>
                 <tbody id="evaluacionesTableBody">
                     <!-- Fila de ejemplo estática por ahora -->
                     <tr>
-                        <td style="font-family: var(--font-geist-mono); color: var(--color-warm-granite);">15/10/2026</td>
+                        <td class="muted-mono">15/10/2026</td>
                         <td><strong>Prueba Parcial N°1</strong> - Programación Backend</td>
-                        <td style="font-family: var(--font-geist-mono); font-size: 12px; color: var(--color-metric-green);">PROGRAMADO</td>
+                        <td style="font-family: var(--font-mono); font-size: 12px;"><span class="status-ok">PROGRAMADO</span></td>
                     </tr>
                     <tr>
-                        <td style="font-family: var(--font-geist-mono); color: var(--color-warm-granite);">28/10/2026</td>
+                        <td class="muted-mono">28/10/2026</td>
                         <td>Entrega Proyecto Final de Módulo</td>
-                        <td style="font-family: var(--font-geist-mono); font-size: 12px; color: var(--color-signal-orange);">PENDIENTE</td>
+                        <td style="font-family: var(--font-mono); font-size: 12px;"><span class="status-pending">PENDIENTE</span></td>
                     </tr>
                 </tbody>
             </table>
@@ -88,9 +82,9 @@
             const fechaFormateada = `${partesFecha[2]}/${partesFecha[1]}/${partesFecha[0]}`;
 
             tr.innerHTML = `
-                <td style="font-family: var(--font-geist-mono); color: var(--color-warm-granite);">${fechaFormateada}</td>
+                <td class="muted-mono">${fechaFormateada}</td>
                 <td><strong>${titulo}</strong></td>
-                <td style="font-family: var(--font-geist-mono); font-size: 12px; color: var(--color-metric-green);">PROGRAMADO</td>
+                <td style="font-family: var(--font-mono); font-size: 12px;"><span class="status-ok">PROGRAMADO</span></td>
             `;
             tbody.appendChild(tr);
 

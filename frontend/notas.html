@@ -1,39 +1,10 @@
 <!doctype html>
-<html lang="es">
-  <head>
+<html lang="es">  <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>FACTORY // Libro de Notas</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&family=Geist:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
     <link rel="stylesheet" href="css/styles.css" />
-
-    <style>
-      .grade-input {
-        width: 50px;
-        text-align: center;
-        background: #1d1a18;
-        border: 1px solid #3d3a39;
-        color: #eeeeee;
-        border-radius: 3px;
-        padding: 4px;
-        font-family: var(--font-geist-mono);
-      }
-      .text-center {
-        text-align: center;
-      }
-      .badge-promedio {
-        font-family: var(--font-geist-mono);
-        background: #1d1a18;
-        padding: 4px 8px;
-        border-radius: 3px;
-        color: var(--color-metric-green);
-      }
-    </style>
+    <script src="js/theme.js"></script>
   </head>
   <body>
     <!-- Barra Lateral Izquierda -->
@@ -50,7 +21,7 @@
             >📅 Horarios / Evaluaciones</a
           >
         </li>
-        <li><a href="#" class="nav-item">⚙ Configuración</a></li>
+        <li><a href="configuracion.html" class="nav-item">⚙ Configuración</a></li>
       </ul>
     </sidebar>
 
@@ -63,11 +34,11 @@
 
       <div class="bone-card">
         <h2>// CONTROL DE CALIFICACIONES (VISTA PREVIA VISUAL)</h2>
-        <p style="font-size: 14px; color: #333; margin-bottom: 16px">
+        <p class="config-help">
           Estructura visual para la gestión de notas y evaluaciones de los
           alumnos matriculados.
         </p>
-        <div style="display: flex; gap: 12px">
+        <div class="actions-row">
           <button
             type="button"
             style="background-color: #101010; color: #eeeeee"
@@ -106,9 +77,9 @@
                 <strong>Ana Pérez</strong><br />
                 <span
                   style="
-                    font-family: var(--font-geist-mono);
+                    font-family: var(--font-mono);
                     font-size: 12px;
-                    color: var(--color-warm-granite);
+                    
                   "
                   >12.345.678-9</span
                 >
@@ -128,12 +99,12 @@
               <td
                 class="text-center"
                 style="
-                  font-family: var(--font-geist-mono);
+                  font-family: var(--font-mono);
                   font-size: 12px;
-                  color: var(--color-metric-green);
+                  
                 "
               >
-                APROBADO
+                <span class="status-ok">APROBADO</span>
               </td>
             </tr>
             <tr>
@@ -141,9 +112,9 @@
                 <strong>Carlos Soto</strong><br />
                 <span
                   style="
-                    font-family: var(--font-geist-mono);
+                    font-family: var(--font-mono);
                     font-size: 12px;
-                    color: var(--color-warm-granite);
+                    
                   "
                   >9.876.543-2</span
                 >
@@ -167,12 +138,12 @@
               <td
                 class="text-center"
                 style="
-                  font-family: var(--font-geist-mono);
+                  font-family: var(--font-mono);
                   font-size: 12px;
-                  color: var(--color-signal-orange);
+                  
                 "
               >
-                EN RIESGO
+                <span class="status-risk">EN RIESGO</span>
               </td>
             </tr>
           </tbody>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FACTORY // Configuración</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <script src="js/theme.js"></script>
+  </head>
+  <body>
+    <sidebar>
+      <div class="sidebar-logo">
+        <div class="status-dot"></div>
+        FACTORY
+      </div>
+      <ul class="nav-links">
+        <li><a href="clases.html" class="nav-item">📖 Libro de Clases</a></li>
+        <li><a href="notas.html" class="nav-item">📊 Libro de Notas</a></li>
+        <li><a href="horarios.html" class="nav-item">📅 Horarios / Evaluaciones</a></li>
+        <li><a href="configuracion.html" class="nav-item active">⚙ Configuración</a></li>
+      </ul>
+    </sidebar>
+
+    <div class="main-content">
+      <h1 class="system-title">Configuración.</h1>
+      <p class="system-subtitle">Personaliza la apariencia del sistema. El cambio se guarda en este equipo.</p>
+
+      <div class="bone-card">
+        <h2>// APARIENCIA</h2>
+        <p class="config-help">Elige el estilo visual de la aplicación. Recomendado para profesores: <strong>Claro institucional</strong>.</p>
+        <div class="form-group form-group-config">
+          <label for="themeSelect" class="field-label">Tema de color</label>
+          <select id="themeSelect" class="theme-select">
+            <option value="claro-institucional">Claro institucional (recomendado)</option>
+            <option value="claro-moderno">Claro moderno</option>
+            <option value="oscuro">Oscuro</option>
+          </select>
+          <div class="theme-preview-row">
+            <span class="theme-swatch swatch-claro-inst" title="Claro institucional"></span>
+            <span class="theme-swatch swatch-claro-mod" title="Claro moderno"></span>
+            <span class="theme-swatch swatch-oscuro" title="Oscuro"></span>
+          </div>
+        </div>
+        <p id="themeStatus" class="theme-status">Tema actual: Claro institucional</p>
+      </div>
+
+      <div class="dark-panel">
+        <h2>// NOTA</h2>
+        <p class="panel-note">El tema seleccionado se aplica a todas las secciones (Libro de Clases, Libro de Notas y Horarios). Funciona sin conexión a internet.</p>
+      </div>
+    </div>
+  </body>
+</html>
